@@ -1,0 +1,35 @@
+meta {
+  name: Get All Users (RLS)
+  type: http
+  seq: 4
+}
+
+get {
+  url: http://localhost:4000/users
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: http://localhost:3001
+}
+
+docs {
+  # Get All Users with RLS
+
+  Cette requête teste la sécurité RLS (Row Level Security).
+
+  **Comportement attendu:**
+  - Si authentifié: retourne uniquement le profil de l'utilisateur connecté
+  - Si non authentifié: retourne 401 Unauthorized
+
+  **Workflow:**
+  1. Exécutez d'abord "Sign Up" pour créer un compte
+  2. Puis "Sign In" pour vous authentifier (le cookie sera automatiquement stocké)
+  3. Puis cette requête pour tester RLS
+
+  **Ce que RLS fait:**
+  - Même si on appelle GET /users (tous les users)
+  - PostgREST avec RLS retourne uniquement le profil de l'user connecté
+  - C'est la policy `user_select_own` qui filtre au niveau PostgreSQL
+}

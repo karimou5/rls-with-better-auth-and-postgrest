@@ -1,0 +1,30 @@
+meta {
+  name: Sign In
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:4000/api/auth/sign-in/email
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: http://localhost:3001
+}
+
+body:json {
+  {
+    "email": "test@example.com",
+    "password": "password123"
+  }
+}
+
+script:post-response {
+  if (res.body && res.body.session) {
+    bru.setVar("session_token", res.body.session.token);
+  } else {
+    console.log("Session not found in response:", res.body);
+  }
+}
